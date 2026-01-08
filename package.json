@@ -1,8 +1,8 @@
 {
-  "publisher": "lokalise",
-  "name": "i18n-ally",
+  "publisher": "meshy",
+  "name": "i18n-ally-meshy",
   "version": "2.13.1",
-  "displayName": "i18n Ally",
+  "displayName": "i18n Ally (Meshy)",
   "description": "🌍 All in one i18n extension for VS Code",
   "keywords": [
     "vue",
