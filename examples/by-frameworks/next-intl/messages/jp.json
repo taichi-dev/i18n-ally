@@ -1,0 +1,12 @@
+{
+  "IndexPage": {
+    "description": "いくつかの説明",
+    "title": "next-intlの例"
+  },
+  "Metadata": {
+    "title": "ページタイトル"
+  },
+  "Test": {
+    "title": "テスト"
+  }
+}

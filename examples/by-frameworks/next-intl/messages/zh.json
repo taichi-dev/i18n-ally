@@ -1,0 +1,12 @@
+{
+  "IndexPage": {
+    "description": "一些描述",
+    "title": "next-intl 示例"
+  },
+  "Metadata": {
+    "title": "页面标题"
+  },
+  "Test": {
+    "title": "测试"
+  }
+}

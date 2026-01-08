@@ -1,10 +1,10 @@
 {
   "IndexPage": {
-    "description": "Eine Beschreibung",
+    "description": "Einige Beschreibung",
     "title": "next-intl Beispiel"
   },
   "Metadata": {
-    "title": "Seitentitel"
+    "title": "Seitenüberschrift"
   },
   "Test": {
     "title": "Test"

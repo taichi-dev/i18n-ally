@@ -17,12 +17,15 @@ export async function TranslateAllMissingForLocale(locale: string) {
   }
 
   const coverage = loader.getCoverage(locale)
-  if (!coverage || coverage.missingKeys.length === 0) {
+  // Include both missingKeys (null/undefined) and emptyKeys (empty string "") as untranslated
+  const untranslatedKeys = [...(coverage?.missingKeys || []), ...(coverage?.emptyKeys || [])]
+
+  if (untranslatedKeys.length === 0) {
     window.showInformationMessage(i18n.t('prompt.translate_no_missing', locale))
     return
   }
 
-  const nodes: AccaptableTranslateItem[] = coverage.missingKeys.map(keypath => ({
+  const nodes: AccaptableTranslateItem[] = untranslatedKeys.map(keypath => ({
     locale,
     keypath,
     type: undefined,
@@ -40,9 +43,8 @@ export async function TranslateAllMissing(item?: ProgressRootItem) {
   const sourceLanguage = Config.sourceLanguage
 
   // If triggered from a specific locale in Progress view
-  if (item instanceof ProgressRootItem) {
+  if (item instanceof ProgressRootItem)
     return TranslateAllMissingForLocale(item.locale)
-  }
 
   // Collect all missing keys from all visible locales (except source language)
   const nodes: AccaptableTranslateItem[] = []
@@ -53,7 +55,9 @@ export async function TranslateAllMissing(item?: ProgressRootItem) {
     if (!coverage)
       continue
 
-    for (const keypath of coverage.missingKeys) {
+    // Include both missingKeys (null/undefined) and emptyKeys (empty string "") as untranslated
+    const untranslatedKeys = [...coverage.missingKeys, ...coverage.emptyKeys]
+    for (const keypath of untranslatedKeys) {
       nodes.push({
         locale,
         keypath,
