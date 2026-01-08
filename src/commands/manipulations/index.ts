@@ -1,4 +1,5 @@
 export * from './translateKey'
+export * from './translateAllMissing'
 export * from './gotoKey'
 export * from './copyKey'
 export * from './renameKey'
