@@ -1,7 +1,7 @@
 {
   "publisher": "meshy",
   "name": "i18n-ally-meshy",
-  "version": "2.13.2",
+  "version": "2.13.3",
   "displayName": "i18n Ally (Meshy)",
   "description": "🌍 All in one i18n extension for VS Code",
   "keywords": [
