@@ -2,9 +2,44 @@
 <img src="https://github.com/lokalise/i18n-ally/blob/main/screenshots/full-logo-new.png?raw=true" alt="logo" width="450"/>
 </p>
 
+<h2 align="center">i18n Ally (Meshy Fork)</h2>
+
 <p align='center'>
-English | <a href="https://github.com/lokalise/i18n-ally/blob/main/README.zh-CN.md">简体中文</a>
+English | <a href="./README.zh-CN.md">简体中文</a>
 </p>
+
+<p align='center'>
+This is Meshy's internal customized version of <a href="https://github.com/lokalise/i18n-ally">i18n Ally</a>, with additional features built on top of the official v2.13.1 release.
+</p>
+
+<br>
+
+## New Features in Meshy Fork
+
+### 1. Translate All Missing Keys
+
+New command `i18n-ally.translate-all-missing` for batch-translating all missing keys at once:
+
+- Trigger translation for a **single locale** from the Progress view
+- Or translate missing keys across **all visible locales** in one go
+- Covers both `missingKeys` (null/undefined values) and `emptyKeys` (empty string `""`), ensuring nothing is missed
+
+### 2. Delete Key by Keypath
+
+New command `i18n-ally.delete-key-by-keypath` for deleting translation keys by manually entering a keypath:
+
+- Enter a full keypath (e.g. `Workspace.Labels.Dialog.Title`)
+- Supports deleting a single key (leaf node) or an entire subtree (nested namespace)
+- Automatically removes the corresponding entries from **all locale files**
+- Automatically refreshes the Usage Report after deletion
+
+---
+
+<p align='center'>
+Below is the original i18n Ally README content
+</p>
+
+<br>
 
 <p align="center">
 <a href="https://marketplace.visualstudio.com/items?itemName=lokalise.i18n-ally" target="__blank"><img src="https://img.shields.io/visual-studio-marketplace/v/lokalise.i18n-ally?color=blue&amp;label=VS%20Code%20Marketplace&logo=visual-studio-code" alt="Visual Studio Marketplace Version" /></a>

@@ -2,15 +2,49 @@
 <img src="https://github.com/lokalise/i18n-ally/blob/master/screenshots/full-logo-new.png?raw=true" alt="logo" width="450"/>
 </p>
 
+<h2 align="center">i18n Ally (Meshy Fork)</h2>
+
 <p align='center'>
-<a href="https://github.com/lokalise/i18n-ally/blob/master/README.md">English</a> | 简体中文
+<a href="./README.md">English</a> | 简体中文
 </p>
+
+<p align='center'>
+本项目是 <a href="https://github.com/lokalise/i18n-ally">i18n Ally</a> 的 Meshy 内部定制版本，基于官方 v2.13.1 进行功能增强。
+</p>
+
+<br>
+
+## Meshy 版本新增功能
+
+### 1. 批量翻译所有缺失 key
+
+新增命令 `i18n-ally.translate-all-missing`，支持一键翻译所有缺失的 key：
+
+- 支持从 Progress 视图中针对**单个 locale** 触发翻译
+- 支持一次翻译**所有可见 locale** 的缺失项
+- 同时覆盖 `missingKeys`（值为 null/undefined）和 `emptyKeys`（值为空字符串 `""`），确保不遗漏
+
+### 2. 通过 keypath 删除 key
+
+新增命令 `i18n-ally.delete-key-by-keypath`，支持手动输入 keypath 来删除对应的翻译 key：
+
+- 输入完整的 keypath（如 `Workspace.Labels.Dialog.Title`）
+- 支持删除单个 key（叶子节点）或整个子树（嵌套命名空间）
+- 删除操作会自动移除**所有 locale 文件**中的对应条目
+- 删除后自动刷新 Usage Report
+
+---
+
+<p align='center'>
+以下为官方 i18n Ally 原始 README 内容
+</p>
+
+<br>
 
 <p align="center">
 <a href="https://marketplace.visualstudio.com/items?itemName=lokalise.i18n-ally" target="__blank"><img src="https://img.shields.io/visual-studio-marketplace/v/lokalise.i18n-ally.svg?color=blue&amp;label=VS%20Code%20Marketplace&logo=visual-studio-code" alt="Visual Studio Marketplace Version" /></a>
 <a href="https://marketplace.visualstudio.com/items?itemName=lokalise.i18n-ally" target="__blank"><img src="https://img.shields.io/visual-studio-marketplace/d/lokalise.i18n-ally.svg?color=4bdbe3" alt="Visual Studio Marketplace Downloads" /></a>
 <a href="https://marketplace.visualstudio.com/items?itemName=lokalise.i18n-ally" target="__blank"><img src="https://img.shields.io/visual-studio-marketplace/i/lokalise.i18n-ally.svg?color=63ba83" alt="Visual Studio Marketplace Installs" /></a>
-<a href="https://marketplace.visualstudio.com/items?itemName=lokalise.i18n-ally" target="__blank"><img src="https://vsmarketplacebadge.apphb.com/trending-monthly/lokalise.i18n-ally.svg?color=a1b858" alt="Marketplace Trending Monthly" /></a>
 <br/>
 <a href="https://github.com/lokalise/i18n-ally/wiki" target="__blank"><img alt="Wiki" src="https://img.shields.io/static/v1?label=docs&message=wiki&color=e3897b"></a>
 <a href="https://github.com/lokalise/i18n-ally" target="__blank"><img src="https://img.shields.io/github/last-commit/lokalise/i18n-ally.svg?color=c977be" alt="GitHub last commit" /></a>
@@ -26,13 +60,6 @@
 <a href="https://github.com/lokalise/i18n-ally/wiki/Migration-v1.x">从 v1.x 迁移到 v2.0</a>
 </i></p>
 <br>
-
-<p align='center'><b>
-🚧 请注意，中文文档仅供参考，非实时更新。可能会与英文版有所出入，如有歧义，一切请以<a href="https://github.com/lokalise/i18n-ally/blob/master/README.md">英文文档</a>为主。
-</b></p>
-
-<br>
-
 
 <p align="center">
 <a href='https://github.com/lokalise/i18n-ally/wiki/Supported-Frameworks' target="__blank">
