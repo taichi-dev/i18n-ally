@@ -238,6 +238,11 @@
         "title": "%command.delete_key%"
       },
       {
+        "command": "i18n-ally.delete-key-by-keypath",
+        "category": "%extname%",
+        "title": "%command.delete_key_by_keypath%"
+      },
+      {
         "command": "i18n-ally.rename-key",
         "category": "%extname%",
         "title": "%command.rename_key%"

@@ -1,6 +1,6 @@
 import { commands } from 'vscode'
 import { Commands } from './commands'
-import { TranslateKeys, TranslateAllMissing, GoToKey, CopyKey, RenameKey, DeleteKey, NewKey, FulfillKeys, DuplicateKey, EditKey, markKeyInUse, InsertKey } from './manipulations'
+import { TranslateKeys, TranslateAllMissing, GoToKey, CopyKey, RenameKey, DeleteKey, DeleteKeyByKeypath, NewKey, FulfillKeys, DuplicateKey, EditKey, markKeyInUse, InsertKey } from './manipulations'
 import { ReplaceText } from './manipulations/replaceText'
 import { ExtensionModule } from '~/modules'
 
@@ -13,6 +13,7 @@ const m: ExtensionModule = () => {
     commands.registerCommand(Commands.rename_key, RenameKey),
     commands.registerCommand(Commands.edit_key, EditKey),
     commands.registerCommand(Commands.delete_key, DeleteKey),
+    commands.registerCommand(Commands.delete_key_by_keypath, DeleteKeyByKeypath),
     commands.registerCommand(Commands.fulfill_keys, FulfillKeys),
     commands.registerCommand(Commands.new_key, NewKey),
     commands.registerCommand(Commands.duplicate_key, DuplicateKey),

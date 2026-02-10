@@ -68,14 +68,55 @@ export function setNested(obj: any, keys: string[], value: any) {
     setNested(set(obj, key, {}, false), keys.slice(1), value)
 }
 
+export function deleteNested(obj: any, keys: string[]) {
+  if (!keys.length)
+    return
+
+  if (keys.length === 1) {
+    delete obj[keys[0]]
+    return
+  }
+
+  // collect parent chain
+  const chain: { obj: any; key: string }[] = []
+  let current = obj
+  for (let i = 0; i < keys.length - 1; i++) {
+    chain.push({ obj: current, key: keys[i] })
+    current = current?.[keys[i]]
+    if (!current || typeof current !== 'object')
+      return
+  }
+
+  // delete the leaf key
+  delete current[keys[keys.length - 1]]
+
+  // clean up empty parent objects bottom-up
+  for (let i = chain.length - 1; i >= 0; i--) {
+    const { obj: parent, key } = chain[i]
+    const child = parent[key]
+    if (child && typeof child === 'object' && !Array.isArray(child) && Object.keys(child).length === 0)
+      delete parent[key]
+    else
+      break
+  }
+}
+
 export function applyPendingToObject(obj: any, keypath: string, value: any, keyStyle?: KeyStyle) {
   if (!Config.disablePathParsing)
     keypath = resolveFlattenRootKeypath(keypath)
 
-  if (keyStyle === 'flat')
-    obj[keypath] = value
-  else
-    setNested(obj, keypath.split(/\./g), value)
+  if (value === undefined) {
+    if (keyStyle === 'flat')
+      delete obj[keypath]
+    else
+      deleteNested(obj, keypath.split(/\./g))
+  }
+  else {
+    if (keyStyle === 'flat')
+      obj[keypath] = value
+    else
+      setNested(obj, keypath.split(/\./g), value)
+  }
 
   return obj
 }

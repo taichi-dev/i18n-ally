@@ -22,6 +22,7 @@ export const enum Commands {
   edit_key = 'i18n-ally.edit-key',
   open_key = 'i18n-ally.open-key',
   delete_key = 'i18n-ally.delete-key',
+  delete_key_by_keypath = 'i18n-ally.delete-key-by-keypath',
   rename_key = 'i18n-ally.rename-key',
   new_key = 'i18n-ally.new-key',
   insert_key = 'i18n-ally.insert-key',

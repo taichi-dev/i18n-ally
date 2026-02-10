@@ -2,7 +2,7 @@ import { window } from 'vscode'
 import { Log } from '~/utils'
 import { LocaleTreeItem, UsageReportRootItem } from '~/views'
 import i18n from '~/i18n'
-import { LocaleRecord, CurrentFile, Analyst } from '~/core'
+import { LocaleRecord, LocaleTree, CurrentFile, Analyst } from '~/core'
 import { Telemetry, TelemetryKey } from '~/core/Telemetry'
 
 export async function DeleteRecords(records: LocaleRecord[]) {
@@ -63,6 +63,61 @@ export async function DeleteKey(item: LocaleTreeItem | UsageReportRootItem) {
   else {
     return
   }
+
+  await DeleteRecords(records)
+
+  if (Analyst.hasCache()) {
+    setTimeout(() => {
+      Analyst.analyzeUsage(false)
+    }, 500)
+  }
+
+  window.showInformationMessage(i18n.t('prompt.keys_removed', records.length))
+}
+
+function collectRecordsFromTree(tree: LocaleTree): LocaleRecord[] {
+  const records: LocaleRecord[] = []
+  for (const child of Object.values(tree.children)) {
+    if (child.type === 'node')
+      records.push(...Object.values(child.locales))
+    else if (child.type === 'tree')
+      records.push(...collectRecordsFromTree(child))
+  }
+  return records
+}
+
+export async function DeleteKeyByKeypath() {
+  Telemetry.track(TelemetryKey.DeleteKey)
+
+  const keypath = await window.showInputBox({
+    prompt: i18n.t('prompt.delete_key_by_keypath'),
+    placeHolder: 'Workspace.Labels.Dialog.Title',
+    ignoreFocusOut: true,
+  })
+
+  if (!keypath)
+    return
+
+  const treeNode = CurrentFile.loader.getTreeNodeByKey(keypath)
+
+  if (!treeNode) {
+    window.showWarningMessage(i18n.t('prompt.key_not_found', keypath))
+    return
+  }
+
+  const Yes = i18n.t('prompt.button_yes')
+  if (Yes !== await window.showInformationMessage(
+    i18n.t('prompt.delete_key', keypath),
+    { modal: true },
+    Yes,
+  ))
+    return
+
+  let records: LocaleRecord[] = []
+  if (treeNode.type === 'node')
+    records = Object.values(treeNode.locales)
+  else if (treeNode.type === 'tree')
+    records = collectRecordsFromTree(treeNode)
 
   await DeleteRecords(records)
 
