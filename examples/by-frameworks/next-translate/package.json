@@ -8,7 +8,7 @@
     "i18n": "node ../../cli/builder.js"
   },
   "dependencies": {
-    "next": "14.1.1",
+    "next": "15.5.21",
     "next-translate": "link:../../",
     "react": "link:../../node_modules/react",
     "react-dom": "link:../../node_modules/react-dom"
